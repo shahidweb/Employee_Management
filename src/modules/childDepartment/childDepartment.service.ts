@@ -60,7 +60,7 @@ export const getChildDepartmentByParentIdService = async (parentDeptId: number) 
         .select("childDeptId parentDeptId departmentName -_id")
         .sort({ childDeptId: 1 })
         .lean()
-    return childDepartment
+    return [childDepartment]
 }
 
 export const deleteChildDepartmentByIdService = async (childDeptId: number) => {
