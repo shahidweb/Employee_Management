@@ -10,12 +10,12 @@ import { ProjectEmployeeCounter } from "./projectEmployeeCounter.model";
 export const createProjectEmployeeService = async (data: createProjectEmployeeInput) => {
     const project = await Project.findOne({ projectId: data.projectId, isActive: true });
     if (!project) {
-        throw new APIError(404, "Project is not found!")
+        throw new APIError(400, "Project is not found!")
     }
 
     const employee = await Employee.findOne({ employeeId: data.empId, isActive: true });
     if (!employee) {
-        throw new APIError(404, "Employee not found!")
+        throw new APIError(400, "Employee not found!")
     }
 
     const existingProject = await ProjectEmployee.findOne({

@@ -18,7 +18,6 @@ export const getHRDashboardService = async () => {
             }
         }
     ])
-    console.log(leaveStats)
     const totalLeave = leaveStats.reduce((total, item) => total + item.count, 0);
     const totalNewLeaves = leaveStats.find(item => item._id === LeaveRequestStatus[1])?.count ?? 0
     const totalApprovedLeaves = leaveStats.find(item => item._id === LeaveRequestStatus[1])?.count ?? 0
